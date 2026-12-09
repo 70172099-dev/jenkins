@@ -1,12 +1,719 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My CI/CD Website</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA LUXE | Luxury Branded Makeup & Cosmetics</title>
+  <style>
+    :root {
+      --primary: #b84a62;
+      --primary-dark: #8f3348;
+      --gold: #c9a063;
+      --bg: #fffafb;
+      --card-bg: #ffffff;
+      --text: #2a1e22;
+      --muted: #76646a;
+      --border: #f0dfe4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Promo Bar */
+    .promo-bar {
+      background: var(--text);
+      color: #fff;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      letter-spacing: 0.5px;
+    }
+    .promo-bar span { color: var(--gold); font-weight: 600; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+    .logo span { color: var(--gold); }
+    nav ul { display: flex; list-style: none; gap: 24px; font-weight: 500; }
+    nav a:hover { color: var(--primary); }
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .cart-btn:hover { background: var(--primary-dark); }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(120deg, #fce8ee 0%, #f8d5df 50%, #f5e6d8 100%);
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .hero-content { max-width: 750px; margin: auto; }
+    .badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .hero h1 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 16px; color: var(--text); }
+    .hero p { font-size: 1.1rem; color: var(--muted); margin-bottom: 28px; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      display: inline-block;
+      transition: 0.25s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    /* Brand Strip */
+    .brands {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1rem;
+    }
+
+    /* Section Header */
+    .section { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .section-header h2 { font-size: 2rem; }
+
+    /* Category Filter & Search */
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-input {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      outline: none;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(184, 74, 98, 0.1); }
+    .card-img {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    .card-body { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; }
+    .brand-name { font-size: 0.78rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin: 4px 0; }
+    .card-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .shades { display: flex; gap: 6px; margin-bottom: 14px; }
+    .shade {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #ccc;
+      cursor: pointer;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+    .add-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .add-btn:hover { background: var(--primary); }
+
+    /* Virtual Shade Finder Banner */
+    .shade-finder {
+      background: linear-gradient(135deg, #2a1e22, #4a2c35);
+      color: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .shade-finder h3 { font-size: 1.8rem; margin-bottom: 8px; color: var(--gold); }
+    .shade-quiz select, .shade-quiz button {
+      padding: 12px 18px;
+      border-radius: 25px;
+      border: none;
+      margin-right: 8px;
+      font-weight: 600;
+    }
+    .shade-quiz button { background: var(--gold); color: #2a1e22; cursor: pointer; }
+    #quizResult { margin-top: 12px; font-weight: 600; color: #ffd6e0; }
+
+    /* Cart Drawer Modal */
+    .cart-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: flex-end;
+      z-index: 200;
+    }
+    .cart-modal.open { display: flex; }
+    .cart-panel {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+    .cart-items { flex-grow: 1; overflow-y: auto; margin: 16px 0; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .remove-item { color: #d9534f; background: none; border: none; cursor: pointer; font-size: 0.85rem; }
+    .cart-total {
+      border-top: 2px solid var(--border);
+      padding-top: 16px;
+    }
+    .checkout-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: #e5d8dc;
+      padding: 50px 20px 25px;
+      margin-top: 60px;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    footer h4 { color: #fff; margin-bottom: 14px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 8px; font-size: 0.9rem; }
+    .newsletter input {
+      padding: 10px;
+      border-radius: 20px;
+      border: none;
+      width: 70%;
+    }
+    .newsletter button {
+      padding: 10px 14px;
+      border-radius: 20px;
+      border: none;
+      background: var(--gold);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #443339;
+      padding-top: 20px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      nav ul { display: none; }
+    }
+  </style>
 </head>
-<body style="font-family: Arial, sans-serif; text-align: center; margin-top: 80px;">
-    <h1>Assalam-o-Alaikum! Mera CI/CD Pipeline Live Hai!</h1>
-    <p>Deployed automatically via GitHub, Jenkins, SonarQube, and Docker.</p>
+<body>
+
+  <!-- Top Promo Bar -->
+  <div class="promo-bar">
+    FREE EXPRESS SHIPPING ON ORDERS OVER $50 | USE CODE <span>GLOW20</span> FOR 20% OFF
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">AURA<span>LUXE</span></a>
+      <nav>
+        <ul>
+          <li><a href="#catalog">Shop All</a></li>
+          <li><a href="#shade-finder">Shade Finder</a></li>
+          <li><a href="#bestsellers">Bestsellers</a></li>
+          <li><a href="#footer">About Us</a></li>
+        </ul>
+      </nav>
+      <button class="cart-btn" onclick="toggleCart()">
+        Bag (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">100% Authentic & Cruelty-Free Luxury</div>
+      <h1>Unleash Your Radiance With Designer Cosmetics</h1>
+      <p>Curated collections from world-renowned beauty houses. Velvet matte lipsticks, luminous foundations, and richly pigmented eyeshadow palettes crafted for every skin tone.</p>
+      <a href="#catalog" class="btn-primary">Explore Collection</a>
+    </div>
+  </section>
+
+  <!-- Featured Brands Strip -->
+  <div class="brands">
+    <span>DIOR BEAUTY</span>
+    <span>CHARLOTTE TILBURY</span>
+    <span>FENTY BEAUTY</span>
+    <span>MAC COSMETICS</span>
+    <span>HUDA BEAUTY</span>
+    <span>NARS</span>
+  </div>
+
+  <!-- Product Catalog Section -->
+  <section class="section" id="catalog">
+    <div class="section-header">
+      <h2>Signature Makeup Collection</h2>
+      <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search brand or product..." onkeyup="filterProducts()" />
+        <button class="filter-btn active" onclick="setCategory('all', this)">All</button>
+        <button class="filter-btn" onclick="setCategory('Lips', this)">Lips</button>
+        <button class="filter-btn" onclick="setCategory('Face', this)">Face</button>
+        <button class="filter-btn" onclick="setCategory('Eyes', this)">Eyes</button>
+        <button class="filter-btn" onclick="setCategory('Sets', this)">Bridal & Sets</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <!-- Interactive Shade Matcher -->
+  <section class="section" id="shade-finder">
+    <div class="shade-finder">
+      <div>
+        <h3>Find Your Perfect Foundation & Lip Match</h3>
+        <p>Select your skin undertone and finish preference for an instant luxury recommendation.</p>
+      </div>
+      <div class="shade-quiz">
+        <select id="undertone">
+          <option value="Warm">Warm / Golden Undertone</option>
+          <option value="Cool">Cool / Rosy Undertone</option>
+          <option value="Neutral">Neutral Undertone</option>
+        </select>
+        <select id="finish">
+          <option value="Dewy">Dewy & Luminous</option>
+          <option value="Matte">Soft Velvet Matte</option>
+        </select>
+        <button onclick="recommendShade()">Match Me</button>
+        <div id="quizResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3>Your Beauty Bag</h3>
+        <button class="close-btn" onclick="toggleCart()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p style="color:#76646a;">Your beauty bag is currently empty.</p>
+      </div>
+      <div class="cart-total">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.1rem;">
+          <span>Subtotal:</span>
+          <span>$<span id="cartTotal">0.00</span></span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>AURA LUXE</h4>
+        <p style="font-size:0.9rem;">Your premier destination for 100% authentic branded cosmetics, skincare, and bridal makeup essentials.</p>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#catalog">Velvet Lipsticks</a></li>
+          <li><a href="#catalog">HD Foundations</a></li>
+          <li><a href="#catalog">Eyeshadow Palettes</a></li>
+          <li><a href="#catalog">Luxury Gift Sets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li>Authenticity Guarantee</li>
+          <li>7-Day Easy Returns</li>
+          <li>Track Your Order</li>
+          <li>Beauty Consultations</li>
+        </ul>
+      </div>
+      <div class="newsletter">
+        <h4>Join the VIP Beauty Club</h4>
+        <p style="font-size:0.85rem; margin-bottom:10px;">Get early access to limited drops & 20% off.</p>
+        <input type="email" id="subEmail" placeholder="Enter your email" />
+        <button onclick="subscribe()">Join</button>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 AURA LUXE Cosmetics. Deployed via Automated CI/CD Pipeline.
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        brand: "Charlotte Tilbury",
+        name: "Pillow Talk Matte Revolution",
+        category: "Lips",
+        price: 35.00,
+        tag: "BESTSELLER",
+        icon: "💄",
+        bg: "#fce4ec",
+        shades: ["#c96b78", "#9e3b4b", "#d98a8c"],
+        desc: "Hydrating cashmere-soft matte lipstick with luminous 3D pigments."
+      },
+      {
+        id: 2,
+        brand: "Fenty Beauty",
+        name: "Pro Filt'r Soft Matte Foundation",
+        category: "Face",
+        price: 40.00,
+        tag: "50 SHADES",
+        icon: "🧴",
+        bg: "#f9ebe0",
+        shades: ["#f3cfb3", "#d89e74", "#8d5536"],
+        desc: "Buildable, long-wear medium-to-full coverage with a pore-diffusing finish."
+      },
+      {
+        id: 3,
+        brand: "Huda Beauty",
+        name: "Rose Quartz 18-Pan Eyeshadow Palette",
+        category: "Eyes",
+        price: 67.00,
+        tag: "LIMITED",
+        icon: "🎨",
+        bg: "#f3e5f5",
+        shades: ["#e1bee7", "#c2185b", "#d4af37"],
+        desc: "18 velvety mattes, high-shine metallics, and pearlescent gloss hybrids."
+      },
+      {
+        id: 4,
+        brand: "Dior Beauty",
+        name: "Rosy Glow Backstage Blush",
+        category: "Face",
+        price: 42.00,
+        tag: "VIRAL",
+        icon: "🌸",
+        bg: "#ffeef2",
+        shades: ["#ff8da1", "#f48fb1", "#e57373"],
+        desc: "Color-reviving blush that reacts to skin moisture for a custom natural flush."
+      },
+      {
+        id: 5,
+        brand: "MAC Cosmetics",
+        name: "Ruby Woo Retro Matte Lipstick",
+        category: "Lips",
+        price: 25.00,
+        tag: "ICONIC",
+        icon: "💋",
+        bg: "#ffebee",
+        shades: ["#b71c1c", "#880e4f", "#c62828"],
+        desc: "Iconic vivid blue-red formula with 12-hour zero-feathering wear."
+      },
+      {
+        id: 6,
+        brand: "NARS",
+        name: "Climax Extreme Volumizing Mascara",
+        category: "Eyes",
+        price: 28.00,
+        tag: "NEW",
+        icon: "👁️",
+        bg: "#ede7f6",
+        shades: ["#1a1a1a", "#3e2723"],
+        desc: "Intense black pigment with ribbed bristles for clump-free dramatic lift."
+      },
+      {
+        id: 7,
+        brand: "Dior Beauty",
+        name: "Lip Glow Oil - Cherry",
+        category: "Lips",
+        price: 40.00,
+        tag: "TOP RATED",
+        icon: "✨",
+        bg: "#fff0f3",
+        shades: ["#ff758f", "#ffb3c1", "#c9184a"],
+        desc: "Nourishing cherry-oil infused lip gloss with mirror-shine comfort."
+      },
+      {
+        id: 8,
+        brand: "AURA LUXE Exclusive",
+        name: "Bridal Glam 6-Piece Vanity Kit",
+        category: "Sets",
+        price: 125.00,
+        tag: "SAVE 25%",
+        icon: "👑",
+        bg: "#fdf3e7",
+        shades: ["#c9a063", "#b84a62", "#f5cba7"],
+        desc: "Complete luxury vanity box featuring full-size primer, palette, blush & lip trio."
+      }
+    ];
+
+    let currentCategory = 'all';
+    let cart = [];
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      grid.innerHTML = '';
+
+      const filtered = products.filter(p => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchesSearch = p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search);
+        return matchesCat && matchesSearch;
+      });
+
+      filtered.forEach(product => {
+        const shadesHtml = product.shades.map(s => `<span class="shade" style="background:${s}"></span>`).join('');
+        grid.innerHTML += `
+          <div class="card">
+            <div class="card-img" style="background:${product.bg}">
+              <span class="tag">${product.tag}</span>
+              <span>${product.icon}</span>
+            </div>
+            <div class="card-body">
+              <div class="brand-name">${product.brand}</div>
+              <div class="card-title">${product.name}</div>
+              <p class="card-desc">${product.desc}</p>
+              <div class="shades">${shadesHtml}</div>
+              <div class="card-footer">
+                <span class="price">$${product.price.toFixed(2)}</span>
+                <button class="add-btn" onclick="addToCart(${product.id})">+ Add to Bag</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function filterProducts() {
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').innerText = cart.length;
+      const itemsContainer = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p style="color:#76646a;">Your beauty bag is currently empty.</p>';
+        totalEl.innerText = '0.00';
+        return;
+      }
+
+      let total = 0;
+      itemsContainer.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br/>
+              <small style="color:#76646a;">${item.brand} — $${item.price.toFixed(2)}</small>
+            </div>
+            <button class="remove-item" onclick="removeFromCart(${idx})">Remove</button>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.innerText = total.toFixed(2);
+    }
+
+    function toggleCart(forceOpen = false) {
+      const modal = document.getElementById('cartModal');
+      if (forceOpen) modal.classList.add('open');
+      else modal.classList.toggle('open');
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Please add at least one beauty product to your bag first!");
+        return;
+      }
+      alert(`Thank you for shopping at AURA LUXE! Your order of ${cart.length} item(s) is confirmed.`);
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    function recommendShade() {
+      const tone = document.getElementById('undertone').value;
+      const finish = document.getElementById('finish').value;
+      const recs = {
+        "Warm-Dewy": "Recommended: Dior Backstage Glow + Charlotte Tilbury Pillow Talk Medium",
+        "Warm-Matte": "Recommended: Fenty Pro Filt'r Warm Honey + MAC Velvet Teddy",
+        "Cool-Dewy": "Recommended: Dior Rosy Glow Pink + Dior Lip Glow Oil Cherry",
+        "Cool-Matte": "Recommended: Fenty Pro Filt'r Cool Rose + MAC Ruby Woo",
+        "Neutral-Dewy": "Recommended: NARS Sheer Glow + Charlotte Tilbury Pillow Talk Original",
+        "Neutral-Matte": "Recommended: Fenty Pro Filt'r Neutral + Huda Beauty Rose Quartz"
+      };
+      document.getElementById('quizResult').innerText = recs[`${tone}-${finish}`];
+    }
+
+    function subscribe() {
+      const email = document.getElementById('subEmail').value;
+      if (!email) return alert("Please enter a valid email address.");
+      alert("Welcome to AURA LUXE VIP! Use code GLOW20 at checkout.");
+      document.getElementById('subEmail').value = '';
+    }
+
+    renderProducts();
+  </script>
 </body>
 </html>
